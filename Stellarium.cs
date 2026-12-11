@@ -656,7 +656,7 @@ namespace EAACP
 
             foreach (var row in uniqueCatalogues)
             {
-                resultTable.Rows.Add(row.Catalogue);
+                resultTable.Rows.Add(row.Catalogue.Replace("'", "").Trim()); // Remove single quotes and trim whitespace from catalogue names
             }
 
             return resultTable;

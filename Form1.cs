@@ -224,6 +224,11 @@ namespace EAACP
                     Control control = flpMain.Controls[controlOrder[i]];
                     flpMain.Controls.SetChildIndex(control, i);
                 }
+
+                if (!controlOrder.Contains(panelDSOOptions.Name))
+                {
+                    flpMain.Controls.SetChildIndex(panelDSOOptions, flpMain.Controls.GetChildIndex(btnDSA) + 1);
+                }
             }
 
             flpMain.AllowDrop = true;
@@ -253,7 +258,15 @@ namespace EAACP
             if (e.Button == MouseButtons.Right)
             {
                 draggedControl = sender as Control;
-                DoDragDrop(draggedControl, DragDropEffects.Move);
+                while (draggedControl != null && draggedControl.Parent != flpMain && draggedControl.Parent != null)
+                {
+                    draggedControl = draggedControl.Parent;
+                }
+
+                if (draggedControl != null && draggedControl.Parent == flpMain)
+                {
+                    DoDragDrop(draggedControl, DragDropEffects.Move);
+                }
             }
             else
             {
@@ -314,16 +327,18 @@ namespace EAACP
         {
             Point point = flpMain.PointToClient(new Point(e.X, e.Y));
             Control target = flpMain.GetChildAtPoint(point);
+            if (target == null || draggedControl == null || target == draggedControl)
+            {
+                return;
+            }
 
             int targetIndex = flpMain.Controls.GetChildIndex(target, false);
-            if (!(draggedControl.Parent is FlowLayoutPanel))
+            if (targetIndex < 0)
             {
-                flpMain.Controls.SetChildIndex(draggedControl.Parent, targetIndex);
+                return;
             }
-            else
-            {
-                flpMain.Controls.SetChildIndex(draggedControl, targetIndex);
-            }
+
+            flpMain.Controls.SetChildIndex(draggedControl, targetIndex);
             flpMain.Invalidate();
         }
 
@@ -1344,6 +1359,46 @@ namespace EAACP
                 Stellarium.SyncStellariumToPosition(RAJ2000, DecJ2000, true);
                 
             }
+        }
+
+        private void chkMBM_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!IsStellariumRunning())
+            {
+                Speak(StellariumSpeak + " is not running");
+                return;
+            }
+
+            Stellarium.SetStelProperty("actionShow_Planets_ShowMinorBodyMarkers", chkMBM.Checked.ToString());
+        }
+
+        private void chkAllDSO_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!IsStellariumRunning())
+            {
+                Speak(StellariumSpeak + " is not running");
+                return;
+            }
+
+            if (chkAllDSO.Checked)
+            {
+                Stellarium.SetStelProperty("NebulaMgr.catalogFilters", "255852279");
+            }
+            else
+            {
+                Stellarium.SetStelProperty("NebulaMgr.catalogFilters", "7");
+            }
+        }
+
+        private void chkDSOImage_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!IsStellariumRunning())
+            {
+                Speak(StellariumSpeak + " is not running");
+                return;
+            }
+
+            Stellarium.SetStelProperty("actionShow_DSO_Textures", chkDSOImage.Checked.ToString());
         }
     }
 

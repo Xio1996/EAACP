@@ -34,6 +34,11 @@
             this.btnQuickObs = new System.Windows.Forms.Button();
             this.btnStelSync = new System.Windows.Forms.Button();
             this.btnDSA = new System.Windows.Forms.Button();
+            this.panelDSOOptions = new System.Windows.Forms.Panel();
+            this.chkDSS = new System.Windows.Forms.CheckBox();
+            this.chkMBM = new System.Windows.Forms.CheckBox();
+            this.chkDSOImage = new System.Windows.Forms.CheckBox();
+            this.chkAllDSO = new System.Windows.Forms.CheckBox();
             this.btnAddtoAP = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnClearSearch = new System.Windows.Forms.Button();
@@ -49,6 +54,7 @@
             this.btnConfig = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.flpMain.SuspendLayout();
+            this.panelDSOOptions.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -59,6 +65,7 @@
             this.flpMain.Controls.Add(this.btnQuickObs);
             this.flpMain.Controls.Add(this.btnStelSync);
             this.flpMain.Controls.Add(this.btnDSA);
+            this.flpMain.Controls.Add(this.panelDSOOptions);
             this.flpMain.Controls.Add(this.btnAddtoAP);
             this.flpMain.Controls.Add(this.panel1);
             this.flpMain.Controls.Add(this.panel2);
@@ -68,7 +75,7 @@
             this.flpMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flpMain.Location = new System.Drawing.Point(0, 0);
             this.flpMain.Name = "flpMain";
-            this.flpMain.Size = new System.Drawing.Size(154, 436);
+            this.flpMain.Size = new System.Drawing.Size(164, 490);
             this.flpMain.TabIndex = 0;
             // 
             // btnQuickObs
@@ -80,7 +87,6 @@
             this.btnQuickObs.Size = new System.Drawing.Size(146, 42);
             this.btnQuickObs.TabIndex = 0;
             this.btnQuickObs.Text = "Quick Observation";
-            this.toolTip1.SetToolTip(this.btnQuickObs, "Logs observation for AP selected object");
             this.btnQuickObs.UseVisualStyleBackColor = true;
             this.btnQuickObs.Click += new System.EventHandler(this.btnQuickObs_Click);
             // 
@@ -92,7 +98,6 @@
             this.btnStelSync.Size = new System.Drawing.Size(146, 42);
             this.btnStelSync.TabIndex = 1;
             this.btnStelSync.Text = "Stellarium Sync";
-            this.toolTip1.SetToolTip(this.btnStelSync, "Syncs Stellarium\'s view with AP selected object");
             this.btnStelSync.UseVisualStyleBackColor = true;
             this.btnStelSync.Click += new System.EventHandler(this.btnStelSync_Click);
             // 
@@ -104,19 +109,73 @@
             this.btnDSA.Size = new System.Drawing.Size(146, 42);
             this.btnDSA.TabIndex = 2;
             this.btnDSA.Text = "SharpCap DSA";
-            this.toolTip1.SetToolTip(this.btnDSA, "Creates SharpCap DSA on clipboard from AP selected objects");
             this.btnDSA.UseVisualStyleBackColor = true;
             this.btnDSA.Click += new System.EventHandler(this.btnDSA_Click);
+            // 
+            // panelDSOOptions
+            // 
+            this.panelDSOOptions.Controls.Add(this.chkDSS);
+            this.panelDSOOptions.Controls.Add(this.chkMBM);
+            this.panelDSOOptions.Controls.Add(this.chkDSOImage);
+            this.panelDSOOptions.Controls.Add(this.chkAllDSO);
+            this.panelDSOOptions.Location = new System.Drawing.Point(3, 147);
+            this.panelDSOOptions.Name = "panelDSOOptions";
+            this.panelDSOOptions.Size = new System.Drawing.Size(146, 45);
+            this.panelDSOOptions.TabIndex = 5;
+            // 
+            // chkDSS
+            // 
+            this.chkDSS.AutoSize = true;
+            this.chkDSS.Location = new System.Drawing.Point(72, 3);
+            this.chkDSS.Name = "chkDSS";
+            this.chkDSS.Size = new System.Drawing.Size(48, 17);
+            this.chkDSS.TabIndex = 3;
+            this.chkDSS.Text = "DSS";
+            this.chkDSS.UseVisualStyleBackColor = true;
+            // 
+            // chkMBM
+            // 
+            this.chkMBM.AutoSize = true;
+            this.chkMBM.Location = new System.Drawing.Point(3, 28);
+            this.chkMBM.Name = "chkMBM";
+            this.chkMBM.Size = new System.Drawing.Size(51, 17);
+            this.chkMBM.TabIndex = 2;
+            this.chkMBM.Text = "MBM";
+            this.chkMBM.UseVisualStyleBackColor = true;
+            this.chkMBM.CheckedChanged += new System.EventHandler(this.chkMBM_CheckedChanged);
+            // 
+            // chkDSOImage
+            // 
+            this.chkDSOImage.AutoSize = true;
+            this.chkDSOImage.Checked = true;
+            this.chkDSOImage.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkDSOImage.Location = new System.Drawing.Point(71, 25);
+            this.chkDSOImage.Name = "chkDSOImage";
+            this.chkDSOImage.Size = new System.Drawing.Size(69, 17);
+            this.chkDSOImage.TabIndex = 1;
+            this.chkDSOImage.Text = "DSO Img";
+            this.chkDSOImage.UseVisualStyleBackColor = true;
+            this.chkDSOImage.CheckedChanged += new System.EventHandler(this.chkDSOImage_CheckedChanged);
+            // 
+            // chkAllDSO
+            // 
+            this.chkAllDSO.AutoSize = true;
+            this.chkAllDSO.Location = new System.Drawing.Point(3, 3);
+            this.chkAllDSO.Name = "chkAllDSO";
+            this.chkAllDSO.Size = new System.Drawing.Size(63, 17);
+            this.chkAllDSO.TabIndex = 0;
+            this.chkAllDSO.Text = "All DSO";
+            this.chkAllDSO.UseVisualStyleBackColor = true;
+            this.chkAllDSO.CheckedChanged += new System.EventHandler(this.chkAllDSO_CheckedChanged);
             // 
             // btnAddtoAP
             // 
             this.btnAddtoAP.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddtoAP.Location = new System.Drawing.Point(3, 147);
+            this.btnAddtoAP.Location = new System.Drawing.Point(3, 198);
             this.btnAddtoAP.Name = "btnAddtoAP";
             this.btnAddtoAP.Size = new System.Drawing.Size(146, 42);
             this.btnAddtoAP.TabIndex = 3;
             this.btnAddtoAP.Text = "Add to AP";
-            this.toolTip1.SetToolTip(this.btnAddtoAP, "Add Stellarium object to AstroPlanner");
             this.btnAddtoAP.UseVisualStyleBackColor = true;
             this.btnAddtoAP.Click += new System.EventHandler(this.btnAddtoAP_Click);
             // 
@@ -125,7 +184,7 @@
             this.panel1.Controls.Add(this.btnClearSearch);
             this.panel1.Controls.Add(this.btnSearchOptions);
             this.panel1.Controls.Add(this.btnSearch);
-            this.panel1.Location = new System.Drawing.Point(3, 195);
+            this.panel1.Location = new System.Drawing.Point(3, 246);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(149, 42);
             this.panel1.TabIndex = 6;
@@ -139,7 +198,6 @@
             this.btnClearSearch.Size = new System.Drawing.Size(34, 42);
             this.btnClearSearch.TabIndex = 8;
             this.btnClearSearch.Text = "X";
-            this.toolTip1.SetToolTip(this.btnClearSearch, "Clear search results from Stellarium display");
             this.btnClearSearch.UseVisualStyleBackColor = true;
             this.btnClearSearch.Click += new System.EventHandler(this.btnClearSearch_Click);
             // 
@@ -152,7 +210,6 @@
             this.btnSearchOptions.Size = new System.Drawing.Size(40, 42);
             this.btnSearchOptions.TabIndex = 7;
             this.btnSearchOptions.Text = "Opt";
-            this.toolTip1.SetToolTip(this.btnSearchOptions, "Search options");
             this.btnSearchOptions.UseVisualStyleBackColor = true;
             this.btnSearchOptions.Click += new System.EventHandler(this.btnSearchOptions_Click);
             // 
@@ -165,7 +222,6 @@
             this.btnSearch.Size = new System.Drawing.Size(69, 42);
             this.btnSearch.TabIndex = 6;
             this.btnSearch.Text = "Search";
-            this.toolTip1.SetToolTip(this.btnSearch, "Search AP around selected object and display in Stellarium");
             this.btnSearch.UseVisualStyleBackColor = true;
             this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
             // 
@@ -173,7 +229,7 @@
             // 
             this.panel2.Controls.Add(this.btnInfoTextOption);
             this.panel2.Controls.Add(this.btnSetInfoText);
-            this.panel2.Location = new System.Drawing.Point(3, 243);
+            this.panel2.Location = new System.Drawing.Point(3, 294);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(149, 42);
             this.panel2.TabIndex = 7;
@@ -187,7 +243,6 @@
             this.btnInfoTextOption.Size = new System.Drawing.Size(40, 42);
             this.btnInfoTextOption.TabIndex = 7;
             this.btnInfoTextOption.Text = "Opt";
-            this.toolTip1.SetToolTip(this.btnInfoTextOption, "Object text options");
             this.btnInfoTextOption.UseVisualStyleBackColor = true;
             this.btnInfoTextOption.Click += new System.EventHandler(this.btnInfoTextOption_Click);
             // 
@@ -200,7 +255,6 @@
             this.btnSetInfoText.Size = new System.Drawing.Size(105, 42);
             this.btnSetInfoText.TabIndex = 6;
             this.btnSetInfoText.Text = "Object Text";
-            this.toolTip1.SetToolTip(this.btnSetInfoText, "Set object text in OBS");
             this.btnSetInfoText.UseVisualStyleBackColor = true;
             this.btnSetInfoText.Click += new System.EventHandler(this.btnSetInfoText_Click);
             // 
@@ -208,7 +262,7 @@
             // 
             this.panel3.Controls.Add(this.btnTelescopeTrackingOptions);
             this.panel3.Controls.Add(this.btnTelescopeTracking);
-            this.panel3.Location = new System.Drawing.Point(3, 291);
+            this.panel3.Location = new System.Drawing.Point(3, 342);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(149, 42);
             this.panel3.TabIndex = 8;
@@ -222,7 +276,6 @@
             this.btnTelescopeTrackingOptions.Size = new System.Drawing.Size(40, 42);
             this.btnTelescopeTrackingOptions.TabIndex = 7;
             this.btnTelescopeTrackingOptions.Text = "Opt";
-            this.toolTip1.SetToolTip(this.btnTelescopeTrackingOptions, "Select telescope & configuration");
             this.btnTelescopeTrackingOptions.UseVisualStyleBackColor = true;
             this.btnTelescopeTrackingOptions.Click += new System.EventHandler(this.btnTelescopeTrackingOptions_Click);
             // 
@@ -235,31 +288,28 @@
             this.btnTelescopeTracking.Size = new System.Drawing.Size(105, 42);
             this.btnTelescopeTracking.TabIndex = 6;
             this.btnTelescopeTracking.Text = "Telescope Trailing OFF";
-            this.toolTip1.SetToolTip(this.btnTelescopeTracking, "Displays the telescopes location in Stellarium");
             this.btnTelescopeTracking.UseVisualStyleBackColor = true;
             this.btnTelescopeTracking.Click += new System.EventHandler(this.btnTelescopeTracking_Click);
             // 
             // btnShowTelescope
             // 
             this.btnShowTelescope.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnShowTelescope.Location = new System.Drawing.Point(3, 339);
+            this.btnShowTelescope.Location = new System.Drawing.Point(3, 390);
             this.btnShowTelescope.Name = "btnShowTelescope";
             this.btnShowTelescope.Size = new System.Drawing.Size(146, 42);
             this.btnShowTelescope.TabIndex = 9;
             this.btnShowTelescope.Text = "Show Scope Location";
-            this.toolTip1.SetToolTip(this.btnShowTelescope, "Shows the location of the telescope in Stellarium");
             this.btnShowTelescope.UseVisualStyleBackColor = true;
             this.btnShowTelescope.Click += new System.EventHandler(this.btnShowTelescope_Click);
             // 
             // btnConfig
             // 
             this.btnConfig.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnConfig.Location = new System.Drawing.Point(3, 387);
+            this.btnConfig.Location = new System.Drawing.Point(3, 438);
             this.btnConfig.Name = "btnConfig";
             this.btnConfig.Size = new System.Drawing.Size(146, 42);
             this.btnConfig.TabIndex = 4;
             this.btnConfig.Text = "Configuration";
-            this.toolTip1.SetToolTip(this.btnConfig, "Configuration settings");
             this.btnConfig.UseVisualStyleBackColor = true;
             this.btnConfig.Click += new System.EventHandler(this.btnConfig_Click);
             // 
@@ -267,20 +317,22 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(154, 436);
+            this.ClientSize = new System.Drawing.Size(164, 490);
             this.Controls.Add(this.flpMain);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(1243, 475);
+            this.MaximumSize = new System.Drawing.Size(1243, 529);
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(168, 88);
+            this.MinimumSize = new System.Drawing.Size(169, 85);
             this.Name = "frmCP";
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
-            this.Text = "EAA CP (0.6b2)";
+            this.Text = "EAA CP (0.7)";
             this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmCP_FormClosing);
             this.Load += new System.EventHandler(this.frmCP_Load);
             this.flpMain.ResumeLayout(false);
+            this.panelDSOOptions.ResumeLayout(false);
+            this.panelDSOOptions.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
@@ -294,6 +346,11 @@
         private System.Windows.Forms.Button btnQuickObs;
         private System.Windows.Forms.Button btnStelSync;
         private System.Windows.Forms.Button btnDSA;
+        private System.Windows.Forms.Panel panelDSOOptions;
+        private System.Windows.Forms.CheckBox chkAllDSO;
+        private System.Windows.Forms.CheckBox chkDSOImage;
+        private System.Windows.Forms.CheckBox chkMBM;
+        private System.Windows.Forms.CheckBox chkDSS;
         private System.Windows.Forms.Button btnAddtoAP;
         private System.Windows.Forms.Button btnConfig;
         private System.Windows.Forms.ToolTip toolTip1;
