@@ -1369,7 +1369,7 @@ namespace EAACP
                 return;
             }
 
-            Stellarium.SetStelProperty("actionShow_Planets_ShowMinorBodyMarkers", chkMBM.Checked.ToString());
+           // Stellarium.SetStelProperty("actionShow_Planets_ShowMinorBodyMarkers", chkMBM.Checked.ToString());
         }
 
         private void chkAllDSO_CheckedChanged(object sender, EventArgs e)
@@ -1379,8 +1379,8 @@ namespace EAACP
                 Speak(StellariumSpeak + " is not running");
                 return;
             }
-
-            if (chkAllDSO.Checked)
+            bool temp = true;
+            if (temp)
             {
                 Stellarium.SetStelProperty("NebulaMgr.catalogFilters", "255852279");
             }
@@ -1398,7 +1398,95 @@ namespace EAACP
                 return;
             }
 
-            Stellarium.SetStelProperty("actionShow_DSO_Textures", chkDSOImage.Checked.ToString());
+          //  Stellarium.SetStelProperty("actionShow_DSO_Textures", chkDSOImage.Checked.ToString());
+        }
+
+        private void btnDSOAll_Click(object sender, EventArgs e)
+        {
+            if (!IsStellariumRunning())
+            {
+                Speak(StellariumSpeak + " is not running");
+                return;
+            }
+
+            Stellarium.SetStelProperty("NebulaMgr.catalogFilters", "255852279");
+        }
+
+        private void btnDSOStd_Click(object sender, EventArgs e)
+        {
+            if (!IsStellariumRunning())
+            {
+                Speak(StellariumSpeak + " is not running");
+                return;
+            }
+
+            Stellarium.SetStelProperty("NebulaMgr.catalogFilters", "7");
+        }
+
+        private void btnDSSOn_Click(object sender, EventArgs e)
+        {
+            if (!IsStellariumRunning())
+            {
+                Speak(StellariumSpeak + " is not running");
+                return;
+            }
+
+            Stellarium.SetStelProperty("actionShow_Toast_Survey", "true");       
+        }
+
+        private void btnDSSOff_Click(object sender, EventArgs e)
+        {
+            if (!IsStellariumRunning())
+            {
+                Speak(StellariumSpeak + " is not running");
+                return;
+            }
+
+            Stellarium.SetStelProperty("actionShow_Toast_Survey", "false");
+        }
+
+        private void bntHiPSOn_Click(object sender, EventArgs e)
+        {
+            if (!IsStellariumRunning())
+            {
+                Speak(StellariumSpeak + " is not running");
+                return;
+            }
+
+            Stellarium.SetStelProperty("actionShow_Hips_Surveys", "true");
+        }
+
+        private void btnHiPSOff_Click(object sender, EventArgs e)
+        {
+            if (!IsStellariumRunning())
+            {
+                Speak(StellariumSpeak + " is not running");
+                return;
+            }
+
+            Stellarium.SetStelProperty("actionShow_Hips_Surveys", "false");
+        }
+
+        private void btnMBMOn_Click_1(object sender, EventArgs e)
+        {
+            if (!IsStellariumRunning())
+            {
+                Speak(StellariumSpeak + " is not running");
+                return;
+            }
+
+            Stellarium.SetStelProperty("actionShow_Planets_ShowMinorBodyMarkers", "true");
+        }
+
+        private void btnMBMOff_Click(object sender, EventArgs e)
+        {
+            if (!IsStellariumRunning())
+            {
+                Speak(StellariumSpeak + " is not running");
+                return;
+            }
+
+            Stellarium.SetStelProperty("actionShow_Planets_ShowMinorBodyMarkers", "false");
         }
     }
 

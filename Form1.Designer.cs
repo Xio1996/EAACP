@@ -35,10 +35,8 @@
             this.btnStelSync = new System.Windows.Forms.Button();
             this.btnDSA = new System.Windows.Forms.Button();
             this.panelDSOOptions = new System.Windows.Forms.Panel();
-            this.chkDSS = new System.Windows.Forms.CheckBox();
-            this.chkMBM = new System.Windows.Forms.CheckBox();
-            this.chkDSOImage = new System.Windows.Forms.CheckBox();
-            this.chkAllDSO = new System.Windows.Forms.CheckBox();
+            this.btnDSOStd = new System.Windows.Forms.Button();
+            this.btnDSOAll = new System.Windows.Forms.Button();
             this.btnAddtoAP = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnClearSearch = new System.Windows.Forms.Button();
@@ -53,11 +51,19 @@
             this.btnShowTelescope = new System.Windows.Forms.Button();
             this.btnConfig = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.btnDSSOff = new System.Windows.Forms.Button();
+            this.btnDSSOn = new System.Windows.Forms.Button();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.btnMBMOff = new System.Windows.Forms.Button();
+            this.btnMBMOn = new System.Windows.Forms.Button();
+            this.btnHiPSOff = new System.Windows.Forms.Button();
+            this.bntHiPSOn = new System.Windows.Forms.Button();
             this.flpMain.SuspendLayout();
             this.panelDSOOptions.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
+            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // flpMain
@@ -72,10 +78,11 @@
             this.flpMain.Controls.Add(this.panel3);
             this.flpMain.Controls.Add(this.btnShowTelescope);
             this.flpMain.Controls.Add(this.btnConfig);
+            this.flpMain.Controls.Add(this.panel4);
             this.flpMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flpMain.Location = new System.Drawing.Point(0, 0);
             this.flpMain.Name = "flpMain";
-            this.flpMain.Size = new System.Drawing.Size(164, 490);
+            this.flpMain.Size = new System.Drawing.Size(164, 531);
             this.flpMain.TabIndex = 0;
             // 
             // btnQuickObs
@@ -114,64 +121,39 @@
             // 
             // panelDSOOptions
             // 
-            this.panelDSOOptions.Controls.Add(this.chkDSS);
-            this.panelDSOOptions.Controls.Add(this.chkMBM);
-            this.panelDSOOptions.Controls.Add(this.chkDSOImage);
-            this.panelDSOOptions.Controls.Add(this.chkAllDSO);
+            this.panelDSOOptions.Controls.Add(this.btnDSSOff);
+            this.panelDSOOptions.Controls.Add(this.btnDSSOn);
+            this.panelDSOOptions.Controls.Add(this.btnDSOStd);
+            this.panelDSOOptions.Controls.Add(this.btnDSOAll);
             this.panelDSOOptions.Location = new System.Drawing.Point(3, 147);
             this.panelDSOOptions.Name = "panelDSOOptions";
-            this.panelDSOOptions.Size = new System.Drawing.Size(146, 45);
+            this.panelDSOOptions.Size = new System.Drawing.Size(146, 43);
             this.panelDSOOptions.TabIndex = 5;
             // 
-            // chkDSS
+            // btnDSOStd
             // 
-            this.chkDSS.AutoSize = true;
-            this.chkDSS.Location = new System.Drawing.Point(72, 3);
-            this.chkDSS.Name = "chkDSS";
-            this.chkDSS.Size = new System.Drawing.Size(48, 17);
-            this.chkDSS.TabIndex = 3;
-            this.chkDSS.Text = "DSS";
-            this.chkDSS.UseVisualStyleBackColor = true;
+            this.btnDSOStd.Location = new System.Drawing.Point(73, 0);
+            this.btnDSOStd.Name = "btnDSOStd";
+            this.btnDSOStd.Size = new System.Drawing.Size(72, 21);
+            this.btnDSOStd.TabIndex = 5;
+            this.btnDSOStd.Text = "Std DSO";
+            this.btnDSOStd.UseVisualStyleBackColor = true;
+            this.btnDSOStd.Click += new System.EventHandler(this.btnDSOStd_Click);
             // 
-            // chkMBM
+            // btnDSOAll
             // 
-            this.chkMBM.AutoSize = true;
-            this.chkMBM.Location = new System.Drawing.Point(3, 28);
-            this.chkMBM.Name = "chkMBM";
-            this.chkMBM.Size = new System.Drawing.Size(51, 17);
-            this.chkMBM.TabIndex = 2;
-            this.chkMBM.Text = "MBM";
-            this.chkMBM.UseVisualStyleBackColor = true;
-            this.chkMBM.CheckedChanged += new System.EventHandler(this.chkMBM_CheckedChanged);
-            // 
-            // chkDSOImage
-            // 
-            this.chkDSOImage.AutoSize = true;
-            this.chkDSOImage.Checked = true;
-            this.chkDSOImage.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkDSOImage.Location = new System.Drawing.Point(71, 25);
-            this.chkDSOImage.Name = "chkDSOImage";
-            this.chkDSOImage.Size = new System.Drawing.Size(69, 17);
-            this.chkDSOImage.TabIndex = 1;
-            this.chkDSOImage.Text = "DSO Img";
-            this.chkDSOImage.UseVisualStyleBackColor = true;
-            this.chkDSOImage.CheckedChanged += new System.EventHandler(this.chkDSOImage_CheckedChanged);
-            // 
-            // chkAllDSO
-            // 
-            this.chkAllDSO.AutoSize = true;
-            this.chkAllDSO.Location = new System.Drawing.Point(3, 3);
-            this.chkAllDSO.Name = "chkAllDSO";
-            this.chkAllDSO.Size = new System.Drawing.Size(63, 17);
-            this.chkAllDSO.TabIndex = 0;
-            this.chkAllDSO.Text = "All DSO";
-            this.chkAllDSO.UseVisualStyleBackColor = true;
-            this.chkAllDSO.CheckedChanged += new System.EventHandler(this.chkAllDSO_CheckedChanged);
+            this.btnDSOAll.Location = new System.Drawing.Point(0, 0);
+            this.btnDSOAll.Name = "btnDSOAll";
+            this.btnDSOAll.Size = new System.Drawing.Size(72, 21);
+            this.btnDSOAll.TabIndex = 4;
+            this.btnDSOAll.Text = "All DSO";
+            this.btnDSOAll.UseVisualStyleBackColor = true;
+            this.btnDSOAll.Click += new System.EventHandler(this.btnDSOAll_Click);
             // 
             // btnAddtoAP
             // 
             this.btnAddtoAP.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddtoAP.Location = new System.Drawing.Point(3, 198);
+            this.btnAddtoAP.Location = new System.Drawing.Point(3, 196);
             this.btnAddtoAP.Name = "btnAddtoAP";
             this.btnAddtoAP.Size = new System.Drawing.Size(146, 42);
             this.btnAddtoAP.TabIndex = 3;
@@ -184,7 +166,7 @@
             this.panel1.Controls.Add(this.btnClearSearch);
             this.panel1.Controls.Add(this.btnSearchOptions);
             this.panel1.Controls.Add(this.btnSearch);
-            this.panel1.Location = new System.Drawing.Point(3, 246);
+            this.panel1.Location = new System.Drawing.Point(3, 244);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(149, 42);
             this.panel1.TabIndex = 6;
@@ -229,7 +211,7 @@
             // 
             this.panel2.Controls.Add(this.btnInfoTextOption);
             this.panel2.Controls.Add(this.btnSetInfoText);
-            this.panel2.Location = new System.Drawing.Point(3, 294);
+            this.panel2.Location = new System.Drawing.Point(3, 292);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(149, 42);
             this.panel2.TabIndex = 7;
@@ -262,7 +244,7 @@
             // 
             this.panel3.Controls.Add(this.btnTelescopeTrackingOptions);
             this.panel3.Controls.Add(this.btnTelescopeTracking);
-            this.panel3.Location = new System.Drawing.Point(3, 342);
+            this.panel3.Location = new System.Drawing.Point(3, 340);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(149, 42);
             this.panel3.TabIndex = 8;
@@ -294,7 +276,7 @@
             // btnShowTelescope
             // 
             this.btnShowTelescope.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnShowTelescope.Location = new System.Drawing.Point(3, 390);
+            this.btnShowTelescope.Location = new System.Drawing.Point(3, 388);
             this.btnShowTelescope.Name = "btnShowTelescope";
             this.btnShowTelescope.Size = new System.Drawing.Size(146, 42);
             this.btnShowTelescope.TabIndex = 9;
@@ -305,7 +287,7 @@
             // btnConfig
             // 
             this.btnConfig.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnConfig.Location = new System.Drawing.Point(3, 438);
+            this.btnConfig.Location = new System.Drawing.Point(3, 436);
             this.btnConfig.Name = "btnConfig";
             this.btnConfig.Size = new System.Drawing.Size(146, 42);
             this.btnConfig.TabIndex = 4;
@@ -313,29 +295,100 @@
             this.btnConfig.UseVisualStyleBackColor = true;
             this.btnConfig.Click += new System.EventHandler(this.btnConfig_Click);
             // 
+            // btnDSSOff
+            // 
+            this.btnDSSOff.Location = new System.Drawing.Point(73, 22);
+            this.btnDSSOff.Name = "btnDSSOff";
+            this.btnDSSOff.Size = new System.Drawing.Size(72, 21);
+            this.btnDSSOff.TabIndex = 10;
+            this.btnDSSOff.Text = "DSS Off";
+            this.btnDSSOff.UseVisualStyleBackColor = true;
+            this.btnDSSOff.Click += new System.EventHandler(this.btnDSSOff_Click);
+            // 
+            // btnDSSOn
+            // 
+            this.btnDSSOn.Location = new System.Drawing.Point(0, 22);
+            this.btnDSSOn.Name = "btnDSSOn";
+            this.btnDSSOn.Size = new System.Drawing.Size(72, 21);
+            this.btnDSSOn.TabIndex = 9;
+            this.btnDSSOn.Text = "DSS On";
+            this.btnDSSOn.UseVisualStyleBackColor = true;
+            this.btnDSSOn.Click += new System.EventHandler(this.btnDSSOn_Click);
+            // 
+            // panel4
+            // 
+            this.panel4.Controls.Add(this.btnMBMOff);
+            this.panel4.Controls.Add(this.btnMBMOn);
+            this.panel4.Controls.Add(this.btnHiPSOff);
+            this.panel4.Controls.Add(this.bntHiPSOn);
+            this.panel4.Location = new System.Drawing.Point(3, 484);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(146, 43);
+            this.panel4.TabIndex = 10;
+            // 
+            // btnMBMOff
+            // 
+            this.btnMBMOff.Location = new System.Drawing.Point(73, 22);
+            this.btnMBMOff.Name = "btnMBMOff";
+            this.btnMBMOff.Size = new System.Drawing.Size(72, 21);
+            this.btnMBMOff.TabIndex = 10;
+            this.btnMBMOff.Text = "MBM Off";
+            this.btnMBMOff.UseVisualStyleBackColor = true;
+            this.btnMBMOff.Click += new System.EventHandler(this.btnMBMOff_Click);
+            // 
+            // btnMBMOn
+            // 
+            this.btnMBMOn.Location = new System.Drawing.Point(0, 22);
+            this.btnMBMOn.Name = "btnMBMOn";
+            this.btnMBMOn.Size = new System.Drawing.Size(72, 21);
+            this.btnMBMOn.TabIndex = 9;
+            this.btnMBMOn.Text = "MBM On";
+            this.btnMBMOn.UseVisualStyleBackColor = true;
+            this.btnMBMOn.Click += new System.EventHandler(this.btnMBMOn_Click_1);
+            // 
+            // btnHiPSOff
+            // 
+            this.btnHiPSOff.Location = new System.Drawing.Point(73, 0);
+            this.btnHiPSOff.Name = "btnHiPSOff";
+            this.btnHiPSOff.Size = new System.Drawing.Size(72, 21);
+            this.btnHiPSOff.TabIndex = 5;
+            this.btnHiPSOff.Text = "HiPS Off";
+            this.btnHiPSOff.UseVisualStyleBackColor = true;
+            this.btnHiPSOff.Click += new System.EventHandler(this.btnHiPSOff_Click);
+            // 
+            // bntHiPSOn
+            // 
+            this.bntHiPSOn.Location = new System.Drawing.Point(0, 0);
+            this.bntHiPSOn.Name = "bntHiPSOn";
+            this.bntHiPSOn.Size = new System.Drawing.Size(72, 21);
+            this.bntHiPSOn.TabIndex = 4;
+            this.bntHiPSOn.Text = "HiPS On";
+            this.bntHiPSOn.UseVisualStyleBackColor = true;
+            this.bntHiPSOn.Click += new System.EventHandler(this.bntHiPSOn_Click);
+            // 
             // frmCP
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(164, 490);
+            this.ClientSize = new System.Drawing.Size(164, 531);
             this.Controls.Add(this.flpMain);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(1243, 529);
+            this.MaximumSize = new System.Drawing.Size(1698, 570);
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(169, 85);
             this.Name = "frmCP";
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
-            this.Text = "EAA CP (0.7)";
+            this.Text = "EAA CP (0.7b1)";
             this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmCP_FormClosing);
             this.Load += new System.EventHandler(this.frmCP_Load);
             this.flpMain.ResumeLayout(false);
             this.panelDSOOptions.ResumeLayout(false);
-            this.panelDSOOptions.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
+            this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -347,10 +400,6 @@
         private System.Windows.Forms.Button btnStelSync;
         private System.Windows.Forms.Button btnDSA;
         private System.Windows.Forms.Panel panelDSOOptions;
-        private System.Windows.Forms.CheckBox chkAllDSO;
-        private System.Windows.Forms.CheckBox chkDSOImage;
-        private System.Windows.Forms.CheckBox chkMBM;
-        private System.Windows.Forms.CheckBox chkDSS;
         private System.Windows.Forms.Button btnAddtoAP;
         private System.Windows.Forms.Button btnConfig;
         private System.Windows.Forms.ToolTip toolTip1;
@@ -365,6 +414,15 @@
         private System.Windows.Forms.Button btnTelescopeTrackingOptions;
         private System.Windows.Forms.Button btnTelescopeTracking;
         private System.Windows.Forms.Button btnShowTelescope;
+        private System.Windows.Forms.Button btnDSOAll;
+        private System.Windows.Forms.Button btnDSOStd;
+        private System.Windows.Forms.Button btnDSSOff;
+        private System.Windows.Forms.Button btnDSSOn;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Button btnMBMOff;
+        private System.Windows.Forms.Button btnMBMOn;
+        private System.Windows.Forms.Button btnHiPSOff;
+        private System.Windows.Forms.Button bntHiPSOn;
     }
 }
 
